@@ -1,4 +1,4 @@
-import random
+import secrets
 import string
 
 
@@ -11,21 +11,27 @@ def generate_password(length, use_digits, use_symbols):
     if use_symbols:
         characters += string.punctuation
 
-    password = ""
+    return "".join(secrets.choice(characters) for _ in range(length))
 
-    for _ in range(length):
-        password += random.choice(characters)
 
-    return password
+def ask_yes_no(prompt):
+    return input(prompt).strip().lower().startswith("y")
 
 
 def main():
     print("=== Генератор паролей ===")
 
-    length = int(input("Введите длину пароля: "))
+    while True:
+        try:
+            length = int(input("Введите длину пароля: "))
+            if length > 0:
+                break
+            print("Длина должна быть больше нуля.")
+        except ValueError:
+            print("Введите корректное целое число.")
 
-    use_digits = input("Использовать цифры? (y/n): ").lower() == "y"
-    use_symbols = input("Использовать специальные символы? (y/n): ").lower() == "y"
+    use_digits = ask_yes_no("Использовать цифры? (y/n): ")
+    use_symbols = ask_yes_no("Использовать специальные символы? (y/n): ")
 
     password = generate_password(length, use_digits, use_symbols)
 
